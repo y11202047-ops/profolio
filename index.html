@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>114-2 高三科技應用專題作品集 - 李承軒</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0a0e14;
+            --secondary-bg: #161b22;
+            --accent-color: #58a6ff;
+            --text-color: #c9d1d9;
+            --header-height: 80px;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            overflow: hidden; /* 防止主視窗滾動，交由內容區控制 */
+        }
+
+        /* --- 上方主題橫幅 --- */
+        header {
+            height: var(--header-height);
+            background: linear-gradient(90deg, #0d1117 0%, #161b22 100%);
+            border-bottom: 1px solid #30363d;
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(88, 166, 255, 0.3);
+        }
+
+        /* --- 主要佈局 --- */
+        .main-container {
+            display: flex;
+            margin-top: var(--header-height);
+            height: calc(100vh - var(--header-height));
+        }
+
+        /* --- 左方選單 --- */
+        nav {
+            width: var(--sidebar-width);
+            background-color: var(--secondary-bg);
+            border-right: 1px solid #30363d;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-item {
+            padding: 15px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            color: #8b949e;
+        }
+
+        .nav-item:hover {
+            background: rgba(88, 166, 255, 0.1);
+            color: var(--accent-color);
+        }
+
+        .nav-item.active {
+            background: rgba(88, 166, 255, 0.15);
+            color: white;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(88, 166, 255, 0.1);
+        }
+
+        /* --- 右方內容區 --- */
+        main {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            background-image: radial-gradient(circle at 50% 50%, #111821 0%, #0a0e14 100%);
+        }
+
+        .content-section {
+            display: none; /* 預設隱藏 */
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* --- 卡片與元件風格 --- */
+        .card {
+            background: rgba(22, 27, 34, 0.8);
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        h2 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 15px;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .btn-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .btn-link:hover {
+            opacity: 0.8;
+        }
+
+        .highlight-box {
+            background: rgba(88, 166, 255, 0.05);
+            border: 1px dashed var(--accent-color);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        /* --- 彈出視窗 --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--secondary-bg);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            border: 1px solid var(--accent-color);
+            text-align: center;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            cursor: pointer;
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        /* 進度列表風格 */
+        .process-list {
+            list-style: none;
+        }
+        .process-list li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+        .process-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* 響應式 */
+        @media (max-width: 768px) {
+            .main-container { flex-direction: column; }
+            nav { width: 100%; height: auto; flex-direction: row; overflow-x: auto; }
+            .nav-item { white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="animate__animated animate__fadeInDown">
+        <h1>114-2 高三科技應用專題作品集 - 30911 李承軒</h1>
+    </header>
+
+    <div class="main-container">
+        <nav class="animate__animated animate__fadeInLeft">
+            <div class="nav-item active" onclick="showSection('home')">🚀 歡迎進入</div>
+            <div class="nav-item" onclick="showSection('game')">🎮 太空保衛戰</div>
+            <div class="nav-item" onclick="showSection('3d')">🐻 3D 作品集</div>
+            <div class="nav-item" onclick="showSection('reflection')">💡 學習反思</div>
+        </nav>
+
+        <main>
+            <section id="home" class="content-section active animate__animated animate__fadeIn">
+                <div class="card">
+                    <h2>探索科技的航程</h2>
+                    <p>歡迎來到我的專題作品集。這裡記錄了我從 3D 建模到 AI 程式生成的學習軌跡。透過科技工具，我將創意轉化為實體，這不僅是作品的展示，更是一段突破難關的旅程。</p>
+                    <div class="highlight-box" onclick="showAlert('核心精神', '科技不只是工具，而是實現想像力的翅膀。')">
+                        ✨ 點擊查看座右銘
+                    </div>
+                </div>
+            </section>
+
+            <section id="game" class="content-section animate__animated">
+                <div class="card">
+                    <h2>網頁遊戲：太空保衛戰–300分大挑戰</h2>
+                    <p><strong>創作心得：</strong></p>
+                    <p>這次我運用 AI 製作射擊遊戲，收穫良多。AI 幫助我更快速地將想法轉化為成果，也讓我學到基本的遊戲開發概念，並提升製作效率，增加了我挑戰進階作品的信心。</p>
+                    <a href="https://y11202047-ops.github.io/game/ai_studio_code.html" target="_blank" class="btn-link">進入遊戲挑戰 ➔</a>
+                </div>
+            </section>
+
+            <section id="3d" class="content-section animate__animated">
+                <div class="card">
+                    <h2>3D作品集 A：熊</h2>
+                    <p><strong>簡介：</strong> 運用數位建模技術打造的一隻熊。</p>
+                    <p><strong>創作心得：</strong> 製作 3D 作品真的是一個不容易的工作，但成功做出來讓我很有成就感。</p>
+                    <a href="https://y11202047-ops.github.io/3d/" target="_blank" class="btn-link">查看 3D 模型 ➔</a>
+                </div>
+            </section>
+
+            <section id="reflection" class="content-section animate__animated">
+                <div class="card">
+                    <h2>學習反思與總結</h2>
+                    <p>這門課程帶領我走過了科技創作的完整生命週期：</p>
+                    <ul class="process-list">
+                        <li>使用 <strong>Monster Mash</strong> 及 <strong>Polycam</strong> 製作 3D 物件</li>
+                        <li>使用 <strong>Google AI Studio</strong> 生成網頁遊戲</li>
+                        <li>使用 <strong>GitHub</strong> 上傳並發布網頁</li>
+                        <li>使用 <strong>Gemini</strong> 生成本學習成果網站首頁</li>
+                    </ul>
+                    <div class="highlight-box" onclick="showAlert('克服難關', '最難的是網頁上傳到 GitHub 過程很瑣碎，碰到了非常多的難關，還好一一解決，最後也得到滿滿的成就感。')">
+                        🔍 點擊查看我最深刻的挑戰
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content animate__animated animate__zoomIn">
+            <h3 id="modal-title" style="color:var(--accent-color); margin-bottom:15px;"></h3>
+            <p id="modal-body"></p>
+            <div class="close-btn" onclick="closeModal()">關閉視窗</div>
+        </div>
+    </div>
+
+    <script>
+        // 切換區塊邏輯
+        function showSection(id) {
+            // 隱藏所有區塊
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(s => s.classList.remove('active', 'animate__fadeInRight'));
+            
+            // 取消所有選單啟動狀態
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(n => n.classList.remove('active'));
+
+            // 顯示目標區塊
+            const target = document.getElementById(id);
+            target.classList.add('active', 'animate__fadeInRight');
+            
+            // 設定選單啟動
+            event.currentTarget.classList.add('active');
+        }
+
+        // 彈出視窗邏輯
+        function showAlert(title, text) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-body').innerText = text;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // 點擊外部關閉彈窗
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
